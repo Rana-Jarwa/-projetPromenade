@@ -1,0 +1,513 @@
+/* ==========================================================================
+   Sentiers & Co. — feuille de style personnalisée
+   Palette "carte topographique" : forêt profonde, ciel, sable, terre cuite.
+   ========================================================================== */
+
+:root {
+    /* Palette principale */
+    --forest-dark: #1F3D2B;
+    --forest:      #3F6B4A;
+    --sage:        #93A98A;
+    --sky:         #4F7E96;
+    --parchment:   #EFE8D8;
+    --parchment-2: #F7F3E9;
+    --clay:        #B5651D;
+
+    /* Couleurs fonctionnelles (badges de difficulté) */
+    --gold:  #C9962B;
+    --ember: #7A2E2E;
+
+    --ink:   #24302A;
+    --ink-soft: #56635A;
+
+    --radius: 10px;
+    --shadow-sm: 0 2px 8px rgba(31, 61, 43, 0.10);
+    --shadow-md: 0 10px 28px rgba(31, 61, 43, 0.16);
+
+    --font-display: 'Fraunces', Georgia, serif;
+    --font-body: 'Work Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+
+body {
+    background-color: var(--parchment);
+    color: var(--ink);
+    font-family: var(--font-body);
+    line-height: 1.6;
+}
+
+h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    color: var(--forest-dark);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+h1 { font-size: clamp(2rem, 4vw, 2.85rem); }
+
+a { color: var(--forest); }
+a:hover { color: var(--clay); }
+
+.eyebrow {
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--sky);
+    margin-bottom: 0.5rem;
+}
+
+.dot { margin: 0 0.35rem; color: var(--sage); }
+
+/* Focus visible accessible sur tous les éléments interactifs */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid var(--sky);
+    outline-offset: 2px;
+}
+
+/* ==========================================================================
+   Navbar
+   ========================================================================== */
+
+.navbar-trail {
+    background-color: var(--forest-dark);
+    padding-top: 0.85rem;
+    padding-bottom: 0.85rem;
+    box-shadow: var(--shadow-sm);
+}
+
+.navbar-trail .navbar-brand {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.3rem;
+    color: var(--parchment-2);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.navbar-trail .navbar-brand i { color: var(--gold); }
+
+.navbar-trail .nav-link {
+    color: rgba(239, 232, 216, 0.85);
+    font-weight: 500;
+}
+
+.navbar-trail .nav-link:hover,
+.navbar-trail .nav-link.active {
+    color: var(--parchment-2);
+}
+
+.navbar-trail .navbar-toggler {
+    border-color: rgba(239, 232, 216, 0.4);
+}
+
+.navbar-trail .navbar-toggler-icon {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath stroke='rgba(239,232,216,0.85)' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E");
+}
+
+/* ==========================================================================
+   Boutons
+   ========================================================================== */
+
+.btn-trail {
+    background-color: var(--forest);
+    border: 1px solid var(--forest);
+    color: #fff;
+    font-weight: 600;
+    border-radius: 999px;
+    padding: 0.5rem 1.2rem;
+    transition: background-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.btn-trail:hover,
+.btn-trail.active {
+    background-color: var(--forest-dark);
+    border-color: var(--forest-dark);
+    color: #fff;
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-sm);
+}
+
+.btn-outline-trail {
+    background-color: transparent;
+    border: 1px solid var(--forest);
+    color: var(--forest);
+    font-weight: 600;
+    border-radius: 999px;
+    padding: 0.5rem 1.2rem;
+    transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.btn-outline-trail:hover {
+    background-color: var(--forest);
+    color: #fff;
+}
+
+/* ==========================================================================
+   Hero + recherche "trailhead"
+   ========================================================================== */
+
+.hero-trail {
+    position: relative;
+    background-color: var(--forest-dark);
+    border-radius: var(--radius);
+    padding: 3.5rem 2rem;
+    overflow: hidden;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg fill='none' stroke='%23EFE8D8' stroke-width='1' stroke-opacity='0.09'%3E%3Cpath d='M0,35 C25,10 45,60 70,35 C95,10 115,60 140,35'/%3E%3Cpath d='M0,70 C25,45 45,95 70,70 C95,45 115,95 140,70'/%3E%3Cpath d='M0,105 C25,80 45,130 70,105 C95,80 115,130 140,105'/%3E%3C/g%3E%3C/svg%3E");
+    background-repeat: repeat;
+}
+
+.hero-content { position: relative; z-index: 1; max-width: 680px; }
+
+.hero-trail h1 { color: #fff; }
+.hero-trail .eyebrow { color: var(--gold); }
+.hero-sub { color: rgba(239, 232, 216, 0.85); font-size: 1.05rem; margin-bottom: 1.75rem; }
+
+.trailhead-search {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    background-color: var(--parchment-2);
+    padding: 0.6rem;
+    border-radius: 999px;
+    box-shadow: var(--shadow-md);
+}
+
+.trailhead-search .search-field {
+    flex: 1 1 240px;
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.trailhead-search .search-field i {
+    position: absolute;
+    left: 1rem;
+    color: var(--ink-soft);
+}
+
+.trailhead-search input.form-control {
+    border: none;
+    background: transparent;
+    padding-left: 2.5rem;
+    border-radius: 999px;
+}
+
+.trailhead-search select.form-select {
+    border: none;
+    background-color: transparent;
+    border-left: 1px solid rgba(36, 48, 42, 0.12);
+    border-radius: 0;
+    max-width: 200px;
+}
+
+.trailhead-search input.form-control:focus,
+.trailhead-search select.form-select:focus {
+    box-shadow: none;
+}
+
+/* ==========================================================================
+   Cartes de promenade
+   ========================================================================== */
+
+.trail-card {
+    border: 1px solid rgba(63, 107, 74, 0.15);
+    border-radius: var(--radius);
+    overflow: hidden;
+    background-color: #fff;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.trail-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-md);
+}
+
+.trail-card-img {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+}
+
+.trail-card-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.trail-card:hover .trail-card-img img {
+    transform: scale(1.06);
+}
+
+.trail-card-title {
+    font-size: 1.15rem;
+    margin-bottom: 0.35rem;
+}
+
+.trail-card-title a {
+    color: var(--forest-dark);
+    text-decoration: none;
+}
+
+.trail-card-title a:hover { color: var(--clay); }
+
+.trail-card-meta {
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    margin-bottom: 0.75rem;
+}
+
+.trail-card-desc {
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+    flex-grow: 1;
+}
+
+/* Liste de statistiques (distance / durée / dénivelé) */
+
+.trail-stats {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 0.9rem;
+    padding: 0;
+    margin: 0 0 0.75rem;
+    font-size: 0.85rem;
+    color: var(--forest);
+    font-weight: 600;
+}
+
+.trail-stats li { display: flex; align-items: center; gap: 0.35rem; }
+.trail-stats i { color: var(--sky); }
+
+.trail-stats-lg {
+    gap: 0.75rem 2rem;
+    margin: 1.25rem 0;
+}
+
+.trail-stats-lg li {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.15rem;
+    background: var(--parchment-2);
+    padding: 0.75rem 1.1rem;
+    border-radius: var(--radius);
+}
+
+.trail-stats-lg strong { font-size: 1.1rem; color: var(--forest-dark); }
+.trail-stats-lg span { font-size: 0.75rem; color: var(--ink-soft); text-transform: uppercase; letter-spacing: 0.05em; }
+.trail-stats-lg i { font-size: 1.1rem; }
+
+/* Blaze : marque de balisage en losange, façon arbre de sentier */
+
+.blaze {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: #fff;
+    font-size: 0.95rem;
+    z-index: 2;
+}
+
+.blaze::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: rotate(45deg);
+    border-radius: 5px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+    border: 2px solid rgba(255, 255, 255, 0.6);
+    z-index: -1;
+}
+
+.blaze-lg { width: 58px; height: 58px; font-size: 1.4rem; top: 18px; left: 18px; }
+
+.blaze-facile::before    { background-color: var(--forest); }
+.blaze-moderee::before   { background-color: var(--gold); }
+.blaze-difficile::before { background-color: var(--clay); }
+.blaze-expert::before    { background-color: var(--ember); }
+
+/* Badges texte (page détail) */
+
+.badge-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.75rem 0; }
+
+.badge-difficulte,
+.badge-type {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.4rem 0.9rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #fff;
+}
+
+.badge-facile    { background-color: var(--forest); }
+.badge-moderee   { background-color: var(--gold); color: var(--ink); }
+.badge-difficile { background-color: var(--clay); }
+.badge-expert    { background-color: var(--ember); }
+.badge-type      { background-color: var(--sky); }
+
+/* ==========================================================================
+   Formulaires
+   ========================================================================== */
+
+.card-form {
+    border: 1px solid rgba(63, 107, 74, 0.15);
+    border-radius: var(--radius);
+}
+
+.form-label { font-weight: 600; color: var(--forest-dark); font-size: 0.9rem; }
+
+.form-control,
+.form-select {
+    border-color: rgba(63, 107, 74, 0.25);
+    border-radius: 8px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--sky);
+    box-shadow: 0 0 0 0.2rem rgba(79, 126, 150, 0.18);
+}
+
+.photo-preview-frame {
+    display: inline-block;
+    background-color: #fff;
+    padding: 8px 8px 18px;
+    border-radius: 4px;
+    box-shadow: var(--shadow-sm);
+    transform: rotate(-2deg);
+    transition: transform 0.25s ease;
+}
+
+.photo-preview-frame:hover { transform: rotate(0deg); }
+
+.photo-preview-frame img {
+    display: block;
+    width: 220px;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 2px;
+}
+
+/* ==========================================================================
+   Page détail
+   ========================================================================== */
+
+.back-link {
+    color: var(--forest);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.back-link:hover { color: var(--clay); }
+
+.promenade-detail {
+    background-color: #fff;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+}
+
+.promenade-detail-img {
+    position: relative;
+    max-height: 420px;
+    overflow: hidden;
+}
+
+.promenade-detail-img img {
+    width: 100%;
+    height: 100%;
+    max-height: 420px;
+    object-fit: cover;
+}
+
+.promenade-detail-body { padding: 2rem; }
+
+.promenade-description { white-space: pre-line; color: var(--ink); }
+
+/* ==========================================================================
+   États vides
+   ========================================================================== */
+
+.empty-state i { color: var(--sage); }
+.empty-state h2 { margin-bottom: 0.5rem; }
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+
+.footer-trail {
+    margin-top: 4rem;
+    background-color: var(--forest-dark);
+    color: rgba(239, 232, 216, 0.85);
+}
+
+.topo-divider {
+    height: 42px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='42' viewBox='0 0 140 42'%3E%3Cpath fill='none' stroke='%23EFE8D8' stroke-width='1.5' stroke-opacity='0.18' d='M0,21 C25,2 45,40 70,21 C95,2 115,40 140,21'/%3E%3C/svg%3E");
+    background-repeat: repeat-x;
+}
+
+.footer-brand {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--parchment-2);
+}
+
+.footer-brand i { color: var(--gold); margin-right: 0.3rem; }
+
+.footer-tagline { color: rgba(239, 232, 216, 0.7); }
+.footer-meta i { color: var(--gold); }
+
+/* ==========================================================================
+   Alertes flash
+   ========================================================================== */
+
+.flash-stack .alert { border: none; border-radius: var(--radius); }
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+
+@media (max-width: 767.98px) {
+    .hero-trail { padding: 2.5rem 1.25rem; }
+    .trailhead-search { border-radius: var(--radius); }
+    .trailhead-search select.form-select { border-left: none; max-width: 100%; }
+    .promenade-detail-body { padding: 1.5rem; }
+}
+
+/* ==========================================================================
+   Accessibilité : respect de prefers-reduced-motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        transition-duration: 0.001ms !important;
+        animation-duration: 0.001ms !important;
+    }
+    .trail-card:hover { transform: none; }
+    .trail-card:hover .trail-card-img img { transform: none; }
+}
